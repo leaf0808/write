@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>弘叶题石 · 在线文章社区</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- 顶部导航 -->
+<header class="header">
+  <div class="container header-inner">
+    <a class="brand" href="#" data-nav="home">
+      <span class="brand-logo">弘</span>
+      <span class="brand-name">弘叶题石</span>
+    </a>
+    <nav class="nav">
+      <a class="nav-link active" data-nav="home">首页</a>
+      <a class="nav-link" data-nav="explore">发现</a>
+      <a class="nav-link" data-nav="topics">话题</a>
+      <a class="nav-link" data-nav="about">关于</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" title="搜索">🔍</button>
+      <button class="icon-btn" id="themeBtn" title="切换主题">🌗</button>
+      <button class="btn-primary" id="writeBtn">✍️ 写文章</button>
+    </div>
+  </div>
+  <!-- 搜索栏 -->
+  <div class="search-bar" id="searchBar">
+    <div class="container">
+      <input type="text" id="searchInput" placeholder="搜索文章、作者、话题...">
+      <button class="btn-ghost" id="closeSearch">取消</button>
+    </div>
+  </div>
+</header>
+
+<!-- 主体区域 -->
+<main class="main">
+  <div class="container main-grid">
+
+    <!-- 左侧边栏 -->
+    <aside class="sidebar sidebar-left">
+      <div class="card">
+        <div class="user-card">
+          <div class="avatar" id="myAvatar">我</div>
+          <div class="user-info">
+            <div class="user-name" id="myName">访客用户</div>
+            <div class="user-meta">
+              <span><strong id="myArticles">0</strong> 文章</span>
+              <span><strong id="myLikes">0</strong> 获赞</span>
+            </div>
+          </div>
+        </div>
+        <button class="btn-primary btn-block" id="writeBtn2">开始创作</button>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">热门话题</h3>
+        <div class="topic-list" id="topicList"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">活跃作者</h3>
+        <div class="author-list" id="authorList"></div>
+      </div>
+    </aside>
+
+    <!-- 中间内容 -->
+    <section class="content">
+      <!-- 标签栏 -->
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-tab="latest">最新</button>
+        <button class="tab" data-tab="hot">热门</button>
+        <button class="tab" data-tab="following">关注</button>
+      </div>
+
+      <!-- 文章列表 -->
+      <div class="article-list" id="articleList"></div>
+
+      <!-- 空状态 -->
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-icon">📝</div>
+        <p>暂无文章,来发表第一篇吧</p>
+        <button class="btn-primary" id="writeBtn3">✍️ 写文章</button>
+      </div>
+    </section>
+
+    <!-- 右侧边栏 -->
+    <aside class="sidebar sidebar-right">
+      <div class="card">
+        <h3 class="card-title">📊 社区数据</h3>
+        <div class="stats">
+          <div class="stat-item">
+            <div class="stat-value" id="statArticles">0</div>
+            <div class="stat-label">文章</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="statAuthors">0</div>
+            <div class="stat-label">作者</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="statComments">0</div>
+            <div class="stat-label">评论</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="statViews">0</div>
+            <div class="stat-label">阅读</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">🌟 精选文章</h3>
+        <div class="featured-list" id="featuredList"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">📅 文章归档</h3>
+        <div class="archive-list" id="archiveList"></div>
+      </div>
+
+      <div class="card sponsor">
+        <h3 class="card-title">💝 赞赏支持</h3>
+        <p class="sponsor-text">如果喜欢这个社区,欢迎支持创作者</p>
+        <button class="btn-primary btn-block" id="sponsorBtn">赞赏作者</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<!-- 写文章模态框 -->
+<div class="modal" id="writeModal" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog modal-dialog-lg">
+    <div class="modal-header">
+      <h2>✍️ 撰写新文章</h2>
+      <button class="modal-close" data-close-modal>×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label>文章标题 <span class="required">*</span></label>
+        <input type="text" id="articleTitle" placeholder="给你的文章起个吸引人的标题" maxlength="80">
+      </div>
+      <div class="form-row">
+        <label>所属话题</label>
+        <select id="articleTopic">
+          <option value="随笔">随笔</option>
+          <option value="技术">技术</option>
+          <option value="生活">生活</option>
+          <option value="旅行">旅行</option>
+          <option value="美食">美食</option>
+          <option value="读书">读书</option>
+          <option value="影评">影评</option>
+          <option value="观点">观点</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>封面图(可选)</label>
+        <div class="cover-input">
+          <input type="url" id="articleCover" placeholder="图片 URL 地址">
+          <button class="btn-ghost" id="randomCoverBtn">🎲 随机</button>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>文章内容 <span class="required">*</span></label>
+        <textarea id="articleContent" rows="12" placeholder="在这里开始书写你的故事...支持 Markdown 风格的 #标题、**粗体**、*斜体* 语法"></textarea>
+        <div class="form-meta">
+          <span><span id="wordCount">0</span> 字</span>
+          <span>·</span>
+          <span>预计阅读 <span id="readTime">0</span> 分钟</span>
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="checkbox-row">
+          <input type="checkbox" id="saveAsDraft"> 存为草稿
+        </label>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" data-close-modal>取消</button>
+      <button class="btn-secondary" id="previewBtn">预览</button>
+      <button class="btn-primary" id="publishBtn">发布文章</button>
+    </div>
+  </div>
+</div>
+
+<!-- 文章详情模态框 -->
+<div class="modal" id="articleModal" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog modal-dialog-lg">
+    <div class="modal-header">
+      <h2 id="detailTitle">文章详情</h2>
+      <button class="modal-close" data-close-modal>×</button>
+    </div>
+    <div class="modal-body" id="articleDetail"></div>
+  </div>
+</div>
+
+<!-- 预览模态框 -->
+<div class="modal" id="previewModal" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2>👀 文章预览</h2>
+      <button class="modal-close" data-close-modal>×</button>
+    </div>
+    <div class="modal-body" id="previewContent"></div>
+  </div>
+</div>
+
+<!-- 编辑资料模态框 -->
+<div class="modal" id="profileModal" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2>👤 个人资料</h2>
+      <button class="modal-close" data-close-modal>×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label>昵称</label>
+        <input type="text" id="profileName" maxlength="20">
+      </div>
+      <div class="form-row">
+        <label>个人简介</label>
+        <textarea id="profileBio" rows="3" maxlength="100" placeholder="一句话介绍自己..."></textarea>
+      </div>
+      <div class="form-row">
+        <label>头像颜色</label>
+        <div class="color-picker" id="avatarColorPicker"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" data-close-modal>取消</button>
+      <button class="btn-primary" id="saveProfileBtn">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 确认对话框 -->
+<div class="modal" id="confirmModal" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog modal-dialog-sm">
+    <div class="modal-header">
+      <h2 id="confirmTitle">确认操作</h2>
+    </div>
+    <div class="modal-body">
+      <p id="confirmMessage">确定执行此操作吗?</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" data-close-modal>取消</button>
+      <button class="btn-primary" id="confirmOkBtn">确定</button>
+    </div>
+  </div>
+</div>
+
+<!-- 消息提示 -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- 页脚 -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>© 2026 弘叶题石 · 用心写字,用心阅读</p>
+    <p class="footer-meta">
+      <a data-nav="about">关于</a> ·
+      <a id="exportBtn">导出数据</a> ·
+      <a id="importBtn">导入数据</a> ·
+      <a id="clearBtn">清空数据</a>
+    </p>
+  </div>
+</footer>
+
+<!-- 隐藏的文件输入 -->
+<input type="file" id="importFileInput" accept="application/json" hidden>
+
+<script src="app.js"></script>
+</body>
+</html>
